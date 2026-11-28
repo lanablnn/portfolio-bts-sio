@@ -486,6 +486,112 @@ h1 {
         font-size: 46px;
     }
 }
+    
+/* ===== CORRECTION DES PROPORTIONS ===== */
+
+.hero-inner {
+    width: calc(100% - 9.2%);
+    max-width: 1626px;
+    margin-left: auto;
+    margin-right: auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 56px;
+
+    padding: 30px 0 65px;
+    align-items: start;
+}
+
+.intro {
+    padding-top: 13px;
+    min-width: 0;
+}
+
+h1 {
+    font-size: 68px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+}
+
+.lead {
+    max-width: 850px;
+    font-size: 20px;
+    line-height: 1.75;
+}
+
+.project {
+    margin-top: 35px;
+}
+
+.project p {
+    max-width: 850px;
+    font-size: 20px;
+    line-height: 1.75;
+}
+
+.quick-card {
+    width: 100%;
+    max-width: 568px;
+    justify-self: end;
+    align-self: start;
+    min-height: 530px;
+    padding: 30px;
+    border-radius: 35px;
+}
+
+.quick-heading {
+    margin-bottom: 26px;
+}
+
+.quick-links {
+    gap: 12px;
+}
+
+.quick-links a {
+    height: 53px;
+    padding: 0 19px;
+}
+
+.footer-grid {
+    max-width: 1626px;
+    margin: auto;
+}
+
+/* TABLETTES */
+
+@media (max-width: 1100px) {
+    .hero-inner {
+        width: 93%;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 30px;
+    }
+
+    .quick-card {
+        min-height: auto;
+    }
+}
+
+/* TELEPHONES */
+
+@media (max-width: 850px) {
+    .hero-inner {
+        width: 100%;
+        padding: 25px 22px 45px;
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .quick-card {
+        max-width: 100%;
+        min-height: auto;
+    }
+
+    h1 {
+        font-size: 52px;
+    }
+}
 </style>
 </head>
 

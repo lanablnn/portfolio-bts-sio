@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lana Bellan | Portfolio BTS SIO SISR</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08091b;
+    color: #e5e3f7;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVIGATION */
+
+.topbar {
+    height: 73px;
+    background: #08091a;
+    border-bottom: 1px solid #34204d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3.4%;
+    position: relative;
+    z-index: 10;
+}
+
+.brand {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    color: #a98aff;
+    line-height: 1;
+}
+
+.brand-caption {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #a99acb;
+    margin-top: 4px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigation a,
+.more-button {
+    color: #e3e1f4;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.navigation a:hover {
+    color: #ff68a3;
+}
+
+.more-button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.contact-pill {
+    background: #ff68a3;
+    color: #08091b !important;
+    padding: 10px 18px;
+    border-radius: 30px;
+}
+
+.contact-pill:hover {
+    background: #ff8bb7;
+}
+
+.more-wrap {
+    position: relative;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 30px;
+    right: 0;
+    background: #191936;
+    border: 1px solid #34316c;
+    border-radius: 12px;
+    min-width: 190px;
+    padding: 10px;
+}
+
+.dropdown.open {
+    display: grid;
+}
+
+.dropdown a {
+    padding: 10px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 626px;
+    position: relative;
+    overflow: hidden;
+    padding-top: 50px;
+    background:
+        radial-gradient(ellipse at 86% 9%, #29245c 0, transparent 34%),
+        linear-gradient(120deg, #0b0b20, #11112d 44%, #242052);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#3e377a12 1px, transparent 1px),
+        linear-gradient(90deg, #3e377a12 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.hero-inner {
+    max-width: 1444px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 54px;
+    position: relative;
+    z-index: 1;
+}
+
+.intro {
+    padding-top: 100px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d05c91;
+    font-size: 14px;
+    letter-spacing: 2.8px;
+    font-weight: 700;
+}
+
+.short-line {
+    width: 42px;
+    height: 1px;
+    background: #6955a1;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    margin: 5px 0 25px;
+    letter-spacing: -1.6px;
+    color: #e9e7fa;
+}
+
+.lead,
+.project p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #8b92ce;
+}
+
+.project {
+    margin-top: 35px;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #ff6ba7;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.label-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: #382449;
+    display: grid;
+    place-items: center;
+    color: #b38bff;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.tags span {
+    border: 1px solid #49328e;
+    background: #2c245c;
+    border-radius: 20px;
+    padding: 5px 12px;
+    color: #b7a3f1;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* CARTE ACCES RAPIDE */
+
+.quick-card {
+    border: 1px solid #2d2b63;
+    border-radius: 34px;
+    background: linear-gradient(145deg, #191a3eeb, #11122be8);
+    padding: 24px;
+    min-height: 455px;
+    box-shadow: 0 22px 65px #07071a28;
+}
+
+.quick-heading {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 26px;
+}
+
+.menu-square {
+    width: 42px;
+    height: 42px;
+    border-radius: 18px;
+    background: #a487f3;
+    color: #17122d;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.pink-overline {
+    font-size: 11px;
+    letter-spacing: 2.7px;
+    color: #ff6da6;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.quick-heading h2 {
+    font-size: 15px;
+    color: #e0dff2;
+}
+
+.quick-links {
+    display: grid;
+    gap: 12px;
+}
+
+.quick-links a {
+    height: 42px;
+    border: 1px solid #34316c;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 19px;
+    text-decoration: none;
+    color: #e1e0f3;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.quick-links a:hover {
+    transform: translateX(3px);
+    background: #22214b;
+}
+
+.quick-icon {
+    color: #a98aff;
+    font-size: 14px;
+    width: 18px;
+}
+
+.arrow,
+.clock {
+    margin-left: auto;
+    color: #aaa1d5;
+    font-size: 19px;
+}
+
+.quick-links .muted {
+    color: #9994bd;
+    border-style: dotted;
+}
+
+.quick-links .highlight {
+    border: 2px solid #0795ff;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #08091a;
+    min-height: 274px;
+    padding: 61px 3.4% 10px;
+    border-top: 1px solid #24204b;
+}
+
+.footer-grid {
+    max-width: 1444px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 1.1fr 1fr;
+    gap: 42px;
+}
+
+.footer-brand .brand-name {
+    font-size: 32px;
+}
+
+.footer-about p {
+    font-size: 15.5px;
+    color: #828ac6;
+    line-height: 2;
+    margin: 23px 0;
+}
+
+.socials {
+    display: flex;
+    gap: 13px;
+}
+
+.socials a {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #29265d;
+    background: #11122c;
+    display: grid;
+    place-items: center;
+    color: #e6e3f6;
+    text-decoration: none;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-col h3 {
+    margin-bottom: 8px;
+    color: #e4e3f6;
+    letter-spacing: 3px;
+    font-size: 15px;
+}
+
+.footer-col a,
+.footer-col span {
+    font-size: 15.5px;
+    color: #858bc8;
+    text-decoration: none;
+}
+
+.footer-col a:hover {
+    color: #ff70a9;
+}
+
+.contact-icon {
+    color: #a98aff;
+    margin-right: 10px;
+}
+
+/* RESPONSIVE TELEPHONE */
+
+.mobile-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+@media(max-width: 1100px) {
+    .navigation {
+        gap: 14px;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .hero-inner {
+        padding: 0 3.4%;
+        gap: 25px;
+    }
+
+    .lead,
+    .project p {
+        font-size: 17px;
+    }
+}
+
+@media(max-width: 850px) {
+    .topbar {
+        padding: 0 22px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #0b0b1d;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navigation.mobile-open {
+        display: flex;
+    }
+
+    .hero-inner {
+        display: flex;
+        flex-direction: column;
+        padding: 25px 22px 45px;
+    }
+
+    h1 {
+        font-size: 52px;
+    }
+
+    .lead,
+    .project p {
+        font-size: 16px;
+    }
+
+    .quick-card {
+        min-height: auto;
+    }
+
+    .footer {
+        padding: 40px 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px 24px;
+    }
+}
+
+@media(max-width: 520px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+}
+
+/* ===== DIMENSIONS CORRIGEES - VERSION DESKTOP ===== */
+
+@media (min-width: 851px) {
+
+    .hero {
+        min-height: 626px !important;
+    }
+
+    .hero-inner {
+        width: calc(100% - 106px) !important;
+        max-width: 1444px !important;
+        margin: 0 auto !important;
+
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 490px !important;
+        gap: 48px !important;
+
+        padding: 0 !important;
+        align-items: start !important;
+    }
+
+    .intro {
+        padding-top: 13px !important;
+        min-width: 0 !important;
+    }
+
+    .eyebrow {
+        font-size: 14px !important;
+        letter-spacing: 2.8px !important;
+    }
+
+    h1 {
+        font-size: 58px !important;
+        margin: 5px 0 25px !important;
+    }
+
+    .lead {
+        max-width: 720px !important;
+        font-size: 17px !important;
+        line-height: 1.8 !important;
+    }
+
+    .project {
+        margin-top: 35px !important;
+    }
+
+    .project p {
+        max-width: 720px !important;
+        font-size: 17px !important;
+        line-height: 1.8 !important;
+    }
+
+    .quick-card {
+        width: 100% !important;
+        max-width: 490px !important;
+        min-height: 455px !important;
+        padding: 30px !important;
+        margin: 0 !important;
+        justify-self: start !important;
+        border-radius: 35px !important;
+    }
+
+    .quick-links a {
+        height: 46px !important;
+    }
+}
+
+/* =====================================
+   MISE EN PAGE AÉRÉE - PORTFOLIO LANA
+===================================== */
+
+@media (min-width: 851px) {
+
+    /* ESPACEMENT GLOBAL */
+
+    .hero {
+        min-height: 626px;
+    }
+
+    .hero-inner {
+    width: calc(100% - 120px);
+    max-width: 1500px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 520px;
+    justify-content: space-between;
+    gap: 90px;
+
+    padding-top: 100px;
+    padding-bottom: 80px;
+}
+
+    /* PARTIE GAUCHE */
+
+    .intro {
+        padding-top: 40px;
+    }
+
+    .eyebrow {
+        margin-bottom: 5px;
+    }
+
+    h1 {
+        font-size: 64px;
+        margin: 5px 0 25px;
+        line-height: 1.15;
+    }
+
+    .lead {
+        max-width: 700px;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    /* PROJET PROFESSIONNEL */
+
+    .project {
+        margin-top: 35px;
+    }
+
+    .section-label {
+        margin-bottom: 17px;
+        gap: 13px;
+    }
+
+    .project p {
+        max-width: 700px;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .tags {
+        margin-top: 17px;
+        gap: 12px;
+    }
+
+    /* CARTE ACCÈS RAPIDE */
+
+    .quick-card {
+    width: 470px;
+    max-width: 100%;
+    min-height: 390px;
+
+    padding: 34px;
+    border-radius: 35px;
+
+    align-self: start;
+    justify-self: end;
+}
+
+    .quick-heading {
+        margin-bottom: 26px;
+        gap: 17px;
+    }
+
+    .quick-links {
+        gap: 12px;
+    }
+
+    .quick-links a {
+        height: 45px;
+        padding: 0 16px;
+    }
+}
+
+/* TABLETTES */
+
+@media (max-width: 1100px) and (min-width: 851px) {
+
+    .hero-inner {
+        width: 93%;
+        grid-template-columns: minmax(0, 1fr) 42%;
+        gap: 30px;
+    }
+
+    .quick-card {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BARRE DE NAVIGATION -->
+
+<header class="topbar">
+
+    <a class="brand" href="#accueil">
+        <span class="brand-name">Lana</span>
+        <span class="brand-caption">PORTFOLIO · BTS SIO SISR</span>
+    </a>
+
+    <nav class="navigation">
+
+        <a href="#accueil">Accueil</a>
+        <a href="#parcours">Mon parcours</a>
+        <a href="#entreprise">Mon entreprise</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#competences">Compétences</a>
+
+        <div class="more-wrap">
+            <button class="more-button">Plus ⌄</button>
+
+            <div class="dropdown">
+                <a href="#certifications">Certifications</a>
+                <a href="#veille">Veille technologique</a>
+                <a href="#projet">Projet professionnel</a>
+            </div>
+        </div>
+
+        <a class="contact-pill" href="mailto:lana.bellan@icloud.com">
+            ➤ &nbsp; Contact
+        </a>
+
+    </nav>
+
+    <button class="mobile-menu">☰</button>
+
+</header>
+
+
+<!-- PRESENTATION -->
+
+<main class="hero" id="accueil">
+
+<div class="hero-inner">
+
+    <section class="intro">
+
+        <div class="eyebrow">
+            <span class="short-line"></span>
+            PORTFOLIO · BTS SIO SISR - SESSION 2027
+        </div>
+
+        <h1>Lana Bellan</h1>
+
+        <p class="lead">
+            Étudiante en BTS Services Informatiques aux Organisations
+            (SIO) option Solutions d'Infrastructure, Systèmes et Réseaux
+            (SISR) à Ingetis, à Paris et alternante chez Hexafret.
+            Je développe mes compétences en administration des systèmes,
+            réseaux et cybersécurité à travers des missions réalisées
+            en entreprise.
+        </p>
+
+        <section class="project" id="projet">
+
+            <div class="section-label">
+                <span class="label-icon">▣</span>
+                MON PROJET PROFESSIONNEL
+            </div>
+
+            <p>
+                Mon objectif est de poursuivre mes études en licence
+                puis en master cybersécurité afin de me spécialiser
+                dans l'investigation numérique et les métiers de
+                la sécurité informatique.
+            </p>
+
+            <div class="tags">
+                <span>• Investigation numérique</span>
+                <span>• Cybersécurité</span>
+                <span>• Défense</span>
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- ACCES RAPIDE -->
+
+    <aside class="quick-card">
+
+        <div class="quick-heading">
+
+            <div class="menu-square">☰</div>
+
+            <div>
+                <div class="pink-overline">ACCÈS RAPIDE</div>
+                <h2>Explorer mon portfolio</h2>
+            </div>
+
+        </div>
+
+        <div class="quick-links">
+
+            <a href="#cv">
+                <span class="quick-icon">▣</span>
+                <span>CV</span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="#synthese" class="muted">
+                <span class="quick-icon">▤</span>
+                <span>Tableau de synthèse</span>
+                <span class="clock">◷</span>
+            </a>
+
+            <a href="#certifications" class="highlight">
+                <span class="quick-icon">✹</span>
+                <span>Certifications</span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="#realisations">
+                <span class="quick-icon">⌘</span>
+                <span>Réalisations</span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="#veille">
+                <span class="quick-icon">⌕</span>
+                <span>Veille technologique</span>
+                <span class="arrow">→</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+</div>
+</main>
+
+
+<!-- PIED DE PAGE -->
+
+<footer class="footer">
+
+<div class="footer-grid">
+
+    <div class="footer-about">
+
+        <a class="brand footer-brand" href="#accueil">
+            <span class="brand-name">Lana</span>
+            <span class="brand-caption">PORTFOLIO · BTS SIO SISR</span>
+        </a>
+
+        <p>
+            Étudiante en BTS SIO option SISR :<br>
+            infrastructures, réseaux et cybersécurité.
+        </p>
+
+        <div class="socials">
+            <a href="#" title="GitHub">◉</a>
+            <a href="#" title="LinkedIn">in</a>
+            <a href="mailto:lana.bellan@icloud.com">✉</a>
+        </div>
+
+    </div>
+
+
+    <div class="footer-col">
+
+        <h3>PROFIL</h3>
+
+        <a href="#accueil">Accueil</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#parcours">Le BTS SIO</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#competences">Compétences</a>
+        <a href="#cv">CV en ligne</a>
+
+    </div>
+
+
+    <div class="footer-col">
+
+        <h3>TRAVAUX</h3>
+
+        <a href="#realisations">Réalisations</a>
+        <a href="#veille">Veille technologique</a>
+        <a href="#projet">Projet professionnel</a>
+        <a href="#contact">Contact</a>
+
+    </div>
+
+
+    <div class="footer-col" id="contact">
+
+        <h3>CONTACT</h3>
+
+        <a href="mailto:lana.bellan@icloud.com">
+            <span class="contact-icon">✉</span>
+            lana.bellan@icloud.com
+        </a>
+
+        <span>
+            <span class="contact-icon">♦</span>
+            Île-de-France, France
+        </span>
+
+        <span>
+            <span class="contact-icon">●</span>
+            Disponible une alternance en 2027
+        </span>
+
+    </div>
+
+</div>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const moreButton = document.querySelector('.more-button');
+const dropdown = document.querySelector('.dropdown');
+
+moreButton.addEventListener('click', () => {
+    dropdown.classList.toggle('open');
+});
+
+const mobileButton = document.querySelector('.mobile-menu');
+const navigation = document.querySelector('.navigation');
+
+mobileButton.addEventListener('click', () => {
+    navigation.classList.toggle('mobile-open');
+});
+
+document.querySelectorAll('.navigation a').forEach(link => {
+    link.addEventListener('click', () => {
+        navigation.classList.remove('mobile-open');
+        dropdown.classList.remove('open');
+    });
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lana Bellan | Portfolio BTS SIO SISR</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090b1d;
+    --bg2: #10112c;
+    --surface: #1b1d45;
+    --surface2: #20224d;
+    --border: #38346f;
+    --white: #f0edf8;
+    --text: #a7a5d5;
+    --muted: #8988bd;
+    --purple: #a98aff;
+    --purple-light: #c1a6ff;
+    --burgundy: #9b315a;
+    --burgundy-light: #bd527b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* FOND BLEU / VIOLET */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 12% 20%, rgba(86, 51, 125, .30), transparent 37%),
+        radial-gradient(ellipse at 75% 15%, rgba(70, 56, 155, .30), transparent 40%),
+        radial-gradient(ellipse at 65% 85%, rgba(64, 43, 126, .30), transparent 45%),
+        linear-gradient(120deg, #0b0c20, #10102b 55%, #171537);
+}
+
+/* QUADRILLAGE */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 76px 0 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .20;
+    background-image:
+        linear-gradient(rgba(133, 111, 204, .25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(133, 111, 204, .25) 1px, transparent 1px);
+    background-size: 68px 68px;
+}
+
+/* NAVIGATION */
+
+header {
+    height: 76px;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(123, 103, 191, .22);
+    background: rgba(10, 11, 29, .92);
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 5;
+}
+
+.nav-container {
+    width: calc(100% - 168px);
+    max-width: 1840px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--purple);
+    letter-spacing: -1px;
+}
+
+.logo-sub {
+    font-size: 11px;
+    letter-spacing: 2.4px;
+    color: var(--purple-light);
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #eeeafa;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--burgundy-light);
+}
+
+.contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--burgundy-light);
+    color: #100b20;
+    padding: 12px 23px;
+    border-radius: 35px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    transition: .2s;
+}
+
+.contact-btn:hover {
+    background: #d47799;
+    transform: translateY(-2px);
+}
+
+/* ACCUEIL */
+
+main {
+    width: calc(100% - 168px);
+    max-width: 1840px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+.hero {
+    min-height: 790px;
+    padding-top: 95px;
+    padding-bottom: 85px;
+    display: grid;
+    grid-template-columns: minmax(0, 806px) 541px;
+    gap: 56px;
+    align-items: start;
+}
+
+/* TEXTE PRINCIPAL */
+
+.hero-content {
+    padding-top: 10px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--burgundy-light);
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 3px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 46px;
+    height: 1px;
+    background: var(--burgundy-light);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--white);
+    margin-bottom: 25px;
+}
+
+.intro {
+    color: var(--text);
+    font-size: 20px;
+    line-height: 1.9;
+    font-weight: 400;
+    max-width: 810px;
+}
+
+/* PROJET PROFESSIONNEL */
+
+.project {
+    margin-top: 38px;
+}
+
+.project-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.project-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    background: rgba(169, 138, 255, .17);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--purple);
+    font-size: 19px;
+}
+
+.project-heading h2 {
+    font-size: 14px;
+    letter-spacing: 2.5px;
+    color: var(--burgundy-light);
+    font-weight: 800;
+}
+
+.project p {
+    color: var(--text);
+    font-size: 20px;
+    line-height: 1.9;
+    max-width: 810px;
+}
+
+.tags {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.tag {
+    border: 1px solid #674b9e;
+    border-radius: 30px;
+    background: rgba(116, 79, 171, .16);
+    padding: 6px 13px;
+    color: #c6b5ec;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.tag::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--purple);
+}
+
+/* ACCÈS RAPIDE */
+
+.quick-card {
+    width: 100%;
+    max-width: 541px;
+    background: rgba(29, 29, 70, .83);
+    border: 1px solid rgba(99, 79, 166, .65);
+    border-radius: 37px;
+    padding: 32px 34px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .13);
+}
+
+.quick-header {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    margin-bottom: 27px;
+}
+
+.quick-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 19px;
+    background: var(--purple);
+    color: #16132f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.quick-label {
+    color: var(--burgundy-light);
+    font-size: 14px;
+    letter-spacing: 2.5px;
+    font-weight: 800;
+    margin-bottom: 3px;
+}
+
+.quick-title {
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.quick-link {
+    min-height: 56px;
+    padding: 0 19px;
+    border: 1px solid rgba(103, 81, 170, .53);
+    border-radius: 21px;
+    background: rgba(25, 26, 62, .60);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #eeeafa;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.quick-link:hover {
+    background: rgba(86, 61, 133, .4);
+    border-color: var(--burgundy-light);
+    transform: translateX(3px);
+}
+
+.link-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.link-icon {
+    color: var(--purple);
+    font-size: 18px;
+    width: 18px;
+    text-align: center;
+}
+
+.arrow {
+    color: #c4b1e9;
+    font-size: 19px;
+}
+
+.quick-link.disabled {
+    opacity: .60;
+    border-style: dashed;
+}
+
+/* PIED DE PAGE */
+
+footer {
+    background: #090b1b;
+    width: 100%;
+    padding: 65px 0 55px;
+    border-top: 1px solid rgba(89, 72, 157, .25);
+}
+
+.footer-container {
+    width: calc(100% - 168px);
+    max-width: 1840px;
+    margin: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr 1fr 1fr;
+    gap: 65px;
+    padding-bottom: 58px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    color: var(--purple);
+    line-height: 1.1;
+}
+
+.footer-sub {
+    color: var(--purple-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-top: 3px;
+}
+
+.footer-description {
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.9;
+    margin-top: 27px;
+    max-width: 390px;
+}
+
+.socials {
+    display: flex;
+    gap: 17px;
+    margin-top: 31px;
+}
+
+.socials a {
+    width: 64px;
+    height: 64px;
+    border: 1px solid #443581;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    background: rgba(43, 37, 91, .18);
+    transition: .2s;
+}
+
+.socials a:hover {
+    border-color: var(--burgundy-light);
+    color: var(--burgundy-light);
+}
+
+.footer-column h3 {
+    color: var(--white);
+    font-size: 20px;
+    letter-spacing: 3px;
+    margin-bottom: 23px;
+    font-weight: 800;
+}
+
+.footer-column ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-column li,
+.footer-column a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 1.5;
+    transition: .2s;
+}
+
+.footer-column a:hover {
+    color: var(--burgundy-light);
+}
+
+.contact-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    margin-bottom: 17px;
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.contact-line span:first-child {
+    color: var(--purple);
+    font-size: 19px;
+}
+
+/* BAS DU FOOTER */
+
+.footer-bottom {
+    border-top: 1px solid #302c60;
+    padding-top: 31px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.footer-bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    text-align: right;
+}
+
+.footer-bottom a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    color: var(--burgundy-light);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1250px) {
+    .nav-container,
+    main,
+    .footer-container {
+        width: calc(100% - 80px);
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(360px, 480px);
+        gap: 35px;
+    }
+
+    .footer-grid {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 900px) {
+    header {
+        height: auto;
+    }
+
+    .nav-container {
+        flex-wrap: wrap;
+        padding: 12px 0;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        overflow-x: auto;
+        padding: 10px 0;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 0 80px;
+        grid-template-columns: 1fr;
+    }
+
+    .quick-card {
+        max-width: 100%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .nav-container,
+    main,
+    .footer-container {
+        width: calc(100% - 36px);
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    .eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .intro,
+    .project p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .quick-card {
+        padding: 23px 18px;
+        border-radius: 27px;
+    }
+
+    .quick-link {
+        font-size: 14px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-bottom-right {
+        flex-wrap: wrap;
+        text-align: left;
+        gap: 12px;
+    }
+
+    .socials a {
+        width: 53px;
+        height: 53px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav-container">
+
+        <a href="#accueil" class="logo">
+            <span class="logo-name">Lana</span>
+            <span class="logo-sub">PORTFOLIO · BTS SIO SISR</span>
+        </a>
+
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#parcours">Mon parcours</a>
+            <a href="#entreprise">Mon entreprise</a>
+            <a href="#realisations">Réalisations</a>
+            <a href="#competences">Compétences</a>
+            <a href="#plus">Plus⌄</a>
+            <a href="#contact" class="contact-btn">➤ &nbsp; Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            PORTFOLIO · BTS SIO SISR - SESSION 2027
+        </div>
+
+        <h1>Lana Bellan</h1>
+
+        <p class="intro">
+            Étudiante en BTS Services Informatiques aux
+            Organisations (SIO) option Solutions d'Infrastructure,
+            Systèmes et Réseaux (SISR) à Ingetis, à Paris et
+            alternante chez Hexafret. Je développe mes compétences
+            en administration des systèmes, réseaux et
+            cybersécurité à travers des missions réalisées
+            en entreprise.
+        </p>
+
+        <div class="project">
+
+            <div class="project-heading">
+                <div class="project-icon">▣</div>
+                <h2>MON PROJET PROFESSIONNEL</h2>
+            </div>
+
+            <p>
+                Mon objectif est de poursuivre mes études en
+                licence puis en master cybersécurité afin de me
+                spécialiser dans l'investigation numérique et
+                les métiers de la sécurité informatique.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Investigation numérique</span>
+                <span class="tag">Cybersécurité</span>
+                <span class="tag">Défense</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <aside class="quick-card">
+
+        <div class="quick-header">
+
+            <div class="quick-icon">☰</div>
+
+            <div>
+                <div class="quick-label">ACCÈS RAPIDE</div>
+                <div class="quick-title">Explorer mon portfolio</div>
+            </div>
+
+        </div>
+
+        <div class="quick-links">
+
+            <a href="#cv" class="quick-link">
+                <span class="link-left">
+                    <span class="link-icon">▤</span>
+                    CV
+                </span>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="#tableau" class="quick-link disabled">
+                <span class="link-left">
+                    <span class="link-icon">▦</span>
+                    Tableau de synthèse
+                </span>
+                <span class="arrow">◷</span>
+            </a>
+
+            <a href="#certifications" class="quick-link">
+                <span class="link-left">
+                    <span class="link-icon">✹</span>
+                    Certifications
+                </span>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="#realisations" class="quick-link">
+                <span class="link-left">
+                    <span class="link-icon">⎇</span>
+                    Réalisations
+                </span>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="#veille" class="quick-link">
+                <span class="link-left">
+                    <span class="link-icon">⌕</span>
+                    Veille technologique
+                </span>
+                <span class="arrow">➜</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+</section>
+
+</main>
+
+<!-- PIED DE PAGE -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-grid">
+
+            <!-- PRÉSENTATION -->
+
+            <div class="footer-brand">
+
+                <div class="footer-logo">Lana</div>
+
+                <div class="footer-sub">
+                    PORTFOLIO · BTS SIO SISR
+                </div>
+
+                <p class="footer-description">
+                    Étudiante en BTS SIO option SISR :
+                    infrastructures, réseaux et cybersécurité.
+                </p>
+
+                <div class="socials">
+                    <a href="#" title="GitHub">◉</a>
+                    <a href="#" title="LinkedIn">in</a>
+                    <a href="mailto:lana.bellan@icloud.com" title="Email">✉</a>
+                </div>
+
+            </div>
+
+            <!-- PROFIL -->
+
+            <div class="footer-column">
+
+                <h3>PROFIL</h3>
+
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#parcours">Parcours</a></li>
+                    <li><a href="#entreprise">Le BTS SIO</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
+                    <li><a href="#competences">Compétences</a></li>
+                    <li><a href="#cv">CV en ligne</a></li>
+                </ul>
+
+            </div>
+
+            <!-- TRAVAUX -->
+
+            <div class="footer-column">
+
+                <h3>TRAVAUX</h3>
+
+                <ul>
+                    <li><a href="#realisations">Réalisations</a></li>
+                    <li><a href="#veille">Veille technologique</a></li>
+                    <li><a href="#projet">Projet professionnel</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+            </div>
+
+            <!-- CONTACT -->
+
+            <div class="footer-column" id="contact">
+
+                <h3>CONTACT</h3>
+
+                <div class="contact-line">
+                    <span>✉</span>
+                    <span>lana.bellan@icloud.com</span>
+                </div>
+
+                <div class="contact-line">
+                    <span>♦</span>
+                    <span>Île-de-France, France</span>
+                </div>
+
+                <div class="contact-line">
+                    <span>●</span>
+                    <span>Disponible pour une alternance en 2027</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MENTIONS LÉGALES -->
+
+        <div class="footer-bottom">
+
+            <div>
+                © 2026 Lana. Tous droits réservés.
+            </div>
+
+            <div class="footer-bottom-right">
+                <a href="#">Mentions légales</a>
+                <span>·</span>
+                <span>Portfolio réalisé dans le cadre du BTS SIO option SISR.</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

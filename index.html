@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bellan Lana | Portfolio BTS SIO SISR</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #eab3cd;
+    --pink-light: #f4c9dc;
+    --pink-dark: #9c547e;
+    --purple: #6051b9;
+    --purple-light: #9180dd;
+    --navy: #09091c;
+    --screen: #1d1b40;
+    --white: #f4eaf5;
+    --text: #c3b4df;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(ellipse at 48% 32%, #29204b 0%, transparent 55%),
+        linear-gradient(135deg, #0b0a1c, #17132d 55%, #09091a);
+    overflow-x: hidden;
+}
+
+/* FOND QUADRILLÉ */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .14;
+    background-image:
+        linear-gradient(rgba(158,133,224,.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(158,133,224,.13) 1px, transparent 1px);
+    background-size: 80px 80px;
+}
+
+/* NAVIGATION */
+
+header {
+    height: 100px;
+    background: rgba(10,9,25,.92);
+    border: 1px solid rgba(133,105,192,.18);
+    position: relative;
+    z-index: 10;
+}
+
+.nav-container {
+    width: calc(100% - 150px);
+    max-width: 1800px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--pink);
+    line-height: 1.1;
+}
+
+.logo-sub {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--pink-light);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--pink-light);
+    font-size: 16px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.nav-contact {
+    background: var(--purple);
+    color: var(--pink-light);
+    padding: 13px 30px;
+    border-radius: 35px;
+}
+
+.nav-contact:hover {
+    background: #7969ce;
+}
+
+/* ACCUEIL */
+
+.hero {
+    min-height: 790px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px 60px;
+}
+
+/* ORDINATEUR COMPLET */
+
+.computer {
+    width: min(930px, 90vw);
+    position: relative;
+    animation: appear 1s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CONTOUR EXTÉRIEUR */
+
+.monitor {
+    padding: 26px;
+    border-radius: 31px;
+    border: 1.5px solid #62518e;
+    background: linear-gradient(145deg, #17132f, #100e26);
+    box-shadow:
+        0 0 0 1px rgba(153,123,210,.08),
+        0 25px 65px rgba(0,0,0,.4);
+}
+
+/* ÉCRAN */
+
+.screen {
+    min-height: 350px;
+    border-radius: 26px;
+    border: 2px solid #45386d;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(131,73,112,.25), transparent 50%),
+        linear-gradient(145deg, #1d1a42, #211d45);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* EN-TÊTE DE L'ÉCRAN */
+
+.screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 16px 27px;
+    margin: 0 0 0;
+}
+
+.screen-label {
+    color: var(--pink-light);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.session {
+    border: 1px solid #8e527c;
+    color: var(--pink-light);
+    background: rgba(137,65,112,.17);
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+/* ZONE CENTRALE */
+
+.screen-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    border: 2px solid #49396e;
+    border-radius: 25px;
+    margin: 0 0 0;
+    min-height: 300px;
+    padding: 20px 15px 20px;
+    background: rgba(42,35,80,.22);
+}
+
+.name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(35px, 5vw, 50px);
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--pink-light);
+    min-height: 63px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #b7a9e3;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-top: 1px;
+}
+
+/* CLAVIER */
+
+.keyboard {
+    margin-top: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+}
+
+.key {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    border: 1px solid #403765;
+    background: linear-gradient(145deg, #292448, #262344);
+    color: #887eae;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.04);
+    transition: background .12s, color .12s, box-shadow .12s;
+}
+
+.key.active {
+    background: linear-gradient(145deg, #f3bdd5, #cf83b0);
+    border-color: #f7cce0;
+    color: #28182e;
+    box-shadow: 0 0 20px rgba(229,140,175,.6);
+    transform: translateY(2px);
+}
+
+.key.space {
+    width: 155px;
+    height: 16px;
+    border-radius: 20px;
+}
+
+/* PIED DE L'ÉCRAN */
+
+.monitor-neck {
+    height: 19px;
+    width: 117px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #7662b7, #45356d);
+}
+
+.monitor-foot {
+    width: 350px;
+    max-width: 65%;
+    height: 14px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #a27ac0, #754a94 70%, #39264e);
+    clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+}
+
+/* BOUTONS */
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+    margin-top: 17px;
+}
+
+.button {
+    padding: 16px 34px;
+    border-radius: 35px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.button-outline {
+    color: var(--pink-light);
+    border: 2px solid #332a55;
+    background: rgba(12,10,29,.5);
+    box-shadow: 0 3px 3px rgba(255,255,255,.13);
+}
+
+.button-purple {
+    color: var(--pink-light);
+    background: var(--purple);
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+/* DESCENDRE */
+
+.scroll-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 31px;
+    text-decoration: none;
+    color: var(--pink-light);
+}
+
+.scroll-down span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.scroll-circle {
+    width: 47px;
+    height: 47px;
+    border-radius: 50%;
+    border: 1px solid #955277;
+    background: rgba(140,67,113,.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* SECTION APRÈS ACCUEIL */
+
+#suite {
+    min-height: 450px;
+    padding: 90px 20px;
+    text-align: center;
+    background: rgba(8,8,24,.5);
+    border-top: 1px solid rgba(130,105,190,.2);
+}
+
+#suite h2 {
+    color: var(--pink-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+#suite p {
+    color: #b7a9d8;
+    font-size: 16px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .nav-container {
+        width: calc(100% - 40px);
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        height: auto;
+        padding: 15px 0;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding-top: 35px;
+    }
+
+    .monitor {
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    .screen {
+        min-height: 300px;
+    }
+
+    .screen-header {
+        padding: 15px 9px;
+    }
+
+    .screen-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .session {
+        font-size: 9px;
+        padding: 6px 9px;
+    }
+
+    .screen-center {
+        min-height: 270px;
+        padding: 25px 5px 15px;
+    }
+
+    .name {
+        font-size: 30px;
+        letter-spacing: 2px;
+        min-height: 42px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .keyboard {
+        margin-top: 38px;
+        gap: 7px;
+    }
+
+    .key-row {
+        gap: 5px;
+    }
+
+    .key {
+        width: 27px;
+        height: 29px;
+        font-size: 10px;
+        border-radius: 7px;
+    }
+
+    .key.space {
+        height: 12px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .button {
+        font-size: 13px;
+        padding: 13px 20px;
+    }
+
+    .monitor-foot {
+        width: 210px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="nav-container">
+
+        <a href="#accueil" class="logo">
+            <span class="logo-name">Bellan Lana</span>
+            <span class="logo-sub">PORTFOLIO BTS SIO SISR</span>
+        </a>
+
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#cv">CV</a>
+            <a href="#realisations">Réalisations</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#veille">Veille</a>
+            <a href="mailto:lana.bellan@icloud.com" class="nav-contact">
+                Me contacter
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- ACCUEIL -->
+
+<section class="hero" id="accueil">
+
+    <div class="computer">
+
+        <!-- CONTOUR ORDINATEUR -->
+
+        <div class="monitor">
+
+            <div class="screen">
+
+                <!-- TITRE EN HAUT -->
+
+                <div class="screen-header">
+
+                    <div class="screen-label">
+                        PORTFOLIO BTS SIO SISR
+                    </div>
+
+                    <div class="session">
+                        SESSION 2027
+                    </div>
+
+                </div>
+
+                <!-- ÉCRAN CENTRAL -->
+
+                <div class="screen-center">
+
+                    <h1 class="name" id="typedName"></h1>
+
+                    <p class="subtitle">
+                        BIENVENUE SUR MON PORTFOLIO
+                    </p>
+
+                    <!-- CLAVIER -->
+
+                    <div class="keyboard" id="keyboard">
+
+                        <div class="key-row">
+                            <span class="key" data-key="A">A</span>
+                            <span class="key" data-key="Z">Z</span>
+                            <span class="key" data-key="E">E</span>
+                            <span class="key" data-key="R">R</span>
+                            <span class="key" data-key="T">T</span>
+                            <span class="key" data-key="Y">Y</span>
+                            <span class="key" data-key="U">U</span>
+                            <span class="key" data-key="I">I</span>
+                            <span class="key" data-key="O">O</span>
+                            <span class="key" data-key="P">P</span>
+                        </div>
+
+                        <div class="key-row">
+                            <span class="key" data-key="Q">Q</span>
+                            <span class="key" data-key="S">S</span>
+                            <span class="key" data-key="D">D</span>
+                            <span class="key" data-key="F">F</span>
+                            <span class="key" data-key="G">G</span>
+                            <span class="key" data-key="H">H</span>
+                            <span class="key" data-key="J">J</span>
+                            <span class="key" data-key="K">K</span>
+                            <span class="key" data-key="L">L</span>
+                            <span class="key" data-key="M">M</span>
+                        </div>
+
+                        <div class="key-row">
+                            <span class="key" data-key="W">W</span>
+                            <span class="key" data-key="X">X</span>
+                            <span class="key" data-key="C">C</span>
+                            <span class="key" data-key="V">V</span>
+                            <span class="key" data-key="B">B</span>
+                            <span class="key" data-key="N">N</span>
+                        </div>
+
+                        <div class="key-row">
+                            <span class="key space"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PIED DE L'ORDINATEUR -->
+
+            <div class="monitor-neck"></div>
+            <div class="monitor-foot"></div>
+
+        </div>
+
+    </div>
+
+    <!-- BOUTONS SOUS L'ORDINATEUR -->
+
+    <div class="hero-buttons">
+
+        <a href="#suite" class="button button-outline">
+            Explorer mon portfolio
+        </a>
+
+        <a href="mailto:lana.bellan@icloud.com" class="button button-purple">
+            Me contacter
+        </a>
+
+    </div>
+
+    <!-- FLÈCHE DESCENDRE -->
+
+    <a href="#suite" class="scroll-down">
+        <span>DESCENDRE</span>
+        <div class="scroll-circle">↓</div>
+    </a>
+
+</section>
+
+<!-- FUTURES SECTIONS DU PORTFOLIO -->
+
+<section id="suite">
+    <h2>Bienvenue dans mon univers</h2>
+    <p>Découvre mon parcours, mes compétences et mes réalisations.</p>
+</section>
+
+<script>
+
+/* ANIMATION DU CLAVIER ET DU PRÉNOM */
+
+const prenom = "BELLAN LANA";
+
+const nameDisplay = document.getElementById("typedName");
+const keys = document.querySelectorAll(".key");
+
+let position = 0;
+
+function typeName() {
+
+    if (position >= prenom.length) {
+        return;
+    }
+
+    const letter = prenom[position];
+
+    nameDisplay.textContent += letter;
+
+    if (letter !== " ") {
+
+        const matchingKey = document.querySelector(
+            '.key[data-key="' + letter + '"]'
+        );
+
+        if (matchingKey) {
+
+            matchingKey.classList.add("active");
+
+            setTimeout(() => {
+                matchingKey.classList.remove("active");
+            }, 350);
+
+        }
+
+    }
+
+    position++;
+
+    // Pause légèrement plus longue entre les deux mots
+    const delay = letter === " " ? 450 : 230;
+
+    setTimeout(typeName, delay);
+}
+
+// Lancement de l'animation
+setTimeout(typeName, 1000);
+
+</script>
+
+</body>
+</html>

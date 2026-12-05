@@ -1,0 +1,1440 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bellan Lana | Portfolio BTS SIO SISR</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   COULEURS
+========================= */
+
+:root {
+    --pink: #e8b0c9;
+    --pink-light: #f5c9dc;
+    --pink-dark: #a96887;
+
+    --purple: #6650ad;
+    --purple-light: #a78be2;
+
+    --navy: #100d22;
+    --screen: #211a40;
+
+    --white: #f9eaf2;
+    --text: #c9b5d8;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   FOND GÉNÉRAL
+========================= */
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #302657 0%,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 85% 65%,
+            #29204f 0%,
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #0b0a1d,
+            #17132f,
+            #09091b
+        );
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .16;
+
+    background-image:
+        linear-gradient(rgba(158,133,224,.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(158,133,224,.16) 1px, transparent 1px);
+
+    background-size: 80px 80px;
+}
+
+/* =========================
+   MENU DU HAUT
+========================= */
+
+header {
+    height: 100px;
+    width: 100%;
+    background: rgba(10,9,25,.94);
+    border-bottom: 1px solid rgba(133,105,192,.22);
+    position: relative;
+    z-index: 10;
+}
+
+.nav-container {
+    width: calc(100% - 150px);
+    max-width: 1800px;
+    height: 100%;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    flex-shrink: 0;
+    text-decoration: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Nom en haut à gauche */
+.name {
+    font-family: 'DM Sans', sans-serif !important;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Grand nom sur l'écran */
+.name {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo-sub {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--pink-light);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--pink-light);
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+nav .nav-contact {
+    background: var(--purple);
+    color: var(--pink-light);
+    padding: 14px 29px;
+    border-radius: 35px;
+}
+
+nav .nav-contact:hover {
+    background: #7969ce;
+}
+
+/* =========================
+   ACCUEIL
+========================= */
+
+.hero {
+    min-height: 790px;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 50px 20px 60px;
+}
+
+.computer {
+    width: min(850px, 78vw);
+    position: relative;
+}
+
+/* =========================
+   CONTOUR ORDINATEUR
+========================= */
+
+.monitor {
+    width: 100%;
+    padding: 26px;
+
+    border-radius: 31px;
+    border: 1.5px solid #62518e;
+
+    background:
+        linear-gradient(
+            145deg,
+            #201a3b,
+            #110e29 65%,
+            #211638
+        );
+
+    box-shadow:
+        0 0 35px rgba(123,91,183,.12),
+        0 25px 65px rgba(0,0,0,.4);
+}
+
+/* =========================
+   ÉCRAN
+========================= */
+
+.screen {
+    width: 100%;
+    min-height: 430px;
+
+    border-radius: 26px;
+    border: 2px solid #514078;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 100%,
+            rgba(176,91,137,.32),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 15% 0%,
+            rgba(103,83,173,.38),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #211d49,
+            #1c193d 55%,
+            #292044
+        );
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+}
+
+/* =========================
+   TEXTE EN HAUT DE L'ÉCRAN
+========================= */
+
+.screen-header {
+    height: 95px;
+    min-height: 95px;
+    padding: 27px 18px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.screen-label {
+    color: var(--pink-light);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.session {
+    border: 1px solid #8e527c;
+    color: var(--pink-light);
+    background: rgba(137,65,112,.17);
+
+    padding: 8px 16px;
+    border-radius: 25px;
+
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* =========================
+   PARTIE CENTRALE DE L'ÉCRAN
+========================= */
+
+.screen-center {
+    flex: 1;
+    width: 100%;
+    min-height: 350px;
+
+    padding: 18px 15px 20px;
+
+    border: 2px solid #49396e;
+    border-radius: 25px;
+
+    background: rgba(42,35,80,.22);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* NOM BELLAN LANA */
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 55px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.25;
+
+    color: var(--pink-light);
+
+    min-height: 70px;
+    text-align: center;
+}
+
+/* SOUS-TITRE */
+
+.subtitle {
+    font-family: 'DM Sans', sans-serif;
+    color: #b9a9e8;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-top: 1px;
+}
+
+/* =========================
+   CLAVIER AZERTY
+========================= */
+
+.keyboard {
+    margin-top: 46px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+}
+
+.key {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+
+    border-radius: 11px;
+    border: 1px solid #494071;
+
+    background:
+        linear-gradient(
+            145deg,
+            #302a55,
+            #272142
+        );
+
+    color: #9386b8;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.04);
+
+    transition:
+        background .12s,
+        color .12s,
+        box-shadow .12s,
+        transform .12s;
+}
+
+/* TOUCHES QUI S'ILLUMINENT */
+
+.key.active {
+    background:
+        linear-gradient(
+            145deg,
+            #f3c4d9,
+            #d98db7
+        );
+
+    border-color: #f8d1e2;
+    color: #34203a;
+
+    box-shadow: 0 0 22px rgba(232,171,200,.65);
+
+    transform: translateY(2px);
+}
+
+/* BARRE ESPACE */
+
+.key.space {
+    width: 155px;
+    flex-basis: 155px;
+    height: 16px;
+    border-radius: 20px;
+}
+
+/* =========================
+   PIED DE L'ORDINATEUR
+========================= */
+
+.monitor-neck {
+    height: 19px;
+    width: 117px;
+    margin: 0 auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #9676c5,
+            #684b91,
+            #453263
+        );
+}
+
+.monitor-foot {
+    width: 350px;
+    max-width: 65%;
+    height: 14px;
+    margin: 0 auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #bd91cb,
+            #85558f 70%,
+            #51335e
+        );
+
+    clip-path: polygon(
+        6% 0,
+        94% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* =========================
+   BOUTONS
+========================= */
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+    margin-top: 17px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px 34px;
+    border-radius: 35px;
+
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: .2s;
+}
+
+.button-outline {
+    color: var(--pink-light);
+    border: 2px solid #332a55;
+    background: rgba(12,10,29,.5);
+    box-shadow: 0 3px 3px rgba(255,255,255,.13);
+}
+
+.button-purple {
+    color: var(--pink-light);
+    background: var(--purple);
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+/* =========================
+   FLÈCHE DESCENDRE
+========================= */
+
+.scroll-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 31px;
+
+    text-decoration: none;
+    color: var(--pink-light);
+}
+
+.scroll-down span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.scroll-circle {
+    width: 47px;
+    height: 47px;
+
+    border-radius: 50%;
+    border: 1px solid #955277;
+
+    background: rgba(140,67,113,.16);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+
+    animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+/* =========================
+   SECTION SUIVANTE
+========================= */
+
+#suite {
+    min-height: 450px;
+    padding: 90px 20px;
+
+    text-align: center;
+
+    background: rgba(8,8,24,.5);
+    border-top: 1px solid rgba(130,105,190,.2);
+}
+
+#suite h2 {
+    color: var(--pink-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+#suite p {
+    color: #b7a9d8;
+    font-size: 16px;
+}
+
+/* =========================
+   TABLETTES
+========================= */
+
+@media (max-width: 1050px) {
+
+    .nav-container {
+        width: calc(100% - 60px);
+    }
+
+    nav {
+        gap: 17px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   TÉLÉPHONES
+========================= */
+
+@media (max-width: 700px) {
+
+    header {
+        height: auto;
+        padding: 15px 0;
+    }
+
+    .nav-container {
+        width: calc(100% - 30px);
+
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px 17px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    nav .nav-contact {
+        padding: 10px 18px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 35px 12px 55px;
+    }
+
+    .computer {
+        width: 96vw;
+    }
+
+    .monitor {
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    .screen {
+        min-height: 330px;
+        border-radius: 17px;
+    }
+
+    .screen-header {
+        min-height: 58px;
+        padding: 14px 9px;
+    }
+
+    .screen-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .session {
+        font-size: 9px;
+        padding: 6px 9px;
+    }
+
+    .screen-center {
+        min-height: 270px;
+        padding: 25px 5px 15px;
+    }
+
+    .name {
+        font-size: 30px;
+        letter-spacing: 2px;
+        min-height: 42px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .keyboard {
+        margin-top: 38px;
+        gap: 7px;
+    }
+
+    .key-row {
+        gap: 5px;
+    }
+
+    .key {
+        width: 27px;
+        height: 29px;
+        flex-basis: 27px;
+        font-size: 10px;
+        border-radius: 7px;
+    }
+
+    .key.space {
+        width: 110px;
+        flex-basis: 110px;
+        height: 12px;
+    }
+
+    .monitor-neck {
+        width: 85px;
+        height: 14px;
+    }
+
+    .monitor-foot {
+        width: 210px;
+        height: 11px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .button {
+        font-size: 13px;
+        padding: 13px 20px;
+    }
+
+    .scroll-down {
+        margin-top: 25px;
+    }
+
+    #suite {
+        padding: 65px 18px;
+    }
+
+    #suite h2 {
+        font-size: 29px;
+    }
+}
+
+
+/* =========================================
+   NOUVELLES DIMENSIONS : ORDINATEUR
+   Modèle de référence
+========================================= */
+
+.hero {
+    min-height: 100vh;
+    padding: 37px 20px 60px;
+}
+
+.computer {
+    width: min(950px, 85vw);
+    position: relative;
+    margin: 0 auto;
+}
+
+.monitor {
+    width: 100%;
+    padding: 0 44px 44px;
+    border-radius: 51px;
+    border: 2px solid #62518e;
+
+    background: linear-gradient(
+        145deg,
+        #201a3b,
+        #110e29 65%,
+        #211638
+    );
+
+    box-shadow:
+        0 0 35px rgba(123,91,183,.12),
+        0 25px 65px rgba(0,0,0,.4);
+}
+
+/* ÉCRAN */
+
+.screen {
+    width: 100%;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+}
+
+/* BANDEAU EN HAUT DE L'ÉCRAN */
+
+.screen-header {
+    height: 135px;
+    min-height: 135px;
+    padding: 43px 28px 20px;
+    align-items: flex-start;
+}
+
+.screen-label {
+    color: #f3c4d9;
+    font-size: 24px;
+    letter-spacing: 5px;
+    font-weight: 800;
+}
+
+.session {
+    font-size: 20px;
+    letter-spacing: 2px;
+    padding: 13px 25px;
+    border-radius: 35px;
+    color: #f3c4d9;
+    border-color: #895079;
+    background: rgba(137,65,112,.17);
+}
+
+/* ÉCRAN INTÉRIEUR */
+
+.screen-center {
+    min-height: 390px;
+    padding: 25px 15px 20px;
+    border: 2px solid #49396e;
+    border-radius: 30px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 100%,
+            rgba(176,91,137,.28),
+            transparent 48%
+        ),
+         linear-gradient(
+            135deg,
+            #211d49,
+            #1c193d 55%,
+            #292044
+        );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* NOM */
+
+.name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(45px, 5vw, 80px);
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #f3c4d9;
+    line-height: 1.2;
+    min-height: 96px;
+}
+
+/* CURSEUR QUI CLIGNOTE */
+
+.name::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: .85em;
+    background: #e8abc8;
+    margin-left: 12px;
+    vertical-align: middle;
+    animation: cursorBlink .8s infinite;
+}
+
+@keyframes cursorBlink {
+    50% { opacity: 0; }
+}
+
+/* TEXTE BIENVENUE */
+
+.subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: #b9a9e8;
+    margin-top: 20px;
+    min-height: 42px;
+}
+
+/* SÉPARATION */
+
+.screen-center::before {
+    content: "";
+    width: 94%;
+    height: 1px;
+    background: rgba(158,119,190,.18);
+    margin-top: 37px;
+}
+
+/* CLAVIER */
+
+.keyboard {
+    margin-top: 36px;
+    gap: 16px;
+}
+
+.key-row {
+    gap: 16px;
+}
+
+.key {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 17px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #9386b8;
+    background: linear-gradient(
+        145deg,
+        #302a55,
+        #272142
+    );
+    border: 2px solid #494071;
+}
+
+.key.active {
+    background: linear-gradient(
+        145deg,
+        #f3c4d9,
+        #d98db7
+    );
+    color: #34203a;
+    border-color: #f8d1e2;
+    box-shadow: 0 0 25px rgba(232,171,200,.65);
+}
+
+.key.space {
+    width: 256px;
+    flex-basis: 256px;
+    height: 25px;
+    border-radius: 20px;
+}
+
+/* PIED DE L'ORDINATEUR */
+
+.monitor-neck {
+    height: 32px;
+    width: 192px;
+    margin: 16px auto 0;
+
+    background: linear-gradient(
+        180deg,
+        #9676c5,
+        #684b91,
+        #453263
+    );
+}
+
+.monitor-foot {
+    width: 576px;
+    max-width: 65%;
+    height: 22px;
+    margin: 0 auto;
+
+    background: linear-gradient(
+        180deg,
+        #bd91cb,
+        #85558f 70%,
+        #51335e
+    );
+
+    clip-path: polygon(
+        6% 0,
+        94% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* BOUTONS CENTRÉS */
+
+.hero-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+    margin-top: 17px;
+}
+
+/* CONTACT DU MENU PLUS PETIT */
+
+nav .nav-contact {
+    font-size: 14px;
+    padding: 11px 23px;
+}
+
+/* TÉLÉPHONE */
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 35px 8px 45px;
+    }
+
+    .computer {
+        width: 96vw;
+    }
+
+    .monitor {
+        padding: 0 12px 15px;
+        border-radius: 23px;
+    }
+
+    .screen-header {
+        height: 65px;
+        min-height: 65px;
+        padding: 18px 7px 10px;
+    }
+
+    .screen-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .session {
+        font-size: 9px;
+        padding: 6px 9px;
+    }
+
+    .screen-center {
+        min-height: 300px;
+        padding: 25px 5px 15px;
+        border-radius: 20px;
+    }
+
+    .name {
+        font-size: clamp(27px, 7vw, 42px);
+        letter-spacing: 2px;
+        min-height: 50px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+        min-height: 20px;
+        margin-top: 12px;
+    }
+
+    .screen-center::before {
+        margin-top: 22px;
+    }
+
+    .keyboard {
+        margin-top: 24px;
+        gap: 7px;
+    }
+
+    .key-row {
+        gap: 5px;
+    }
+
+    .key {
+        width: 27px;
+        height: 29px;
+        flex-basis: 27px;
+        font-size: 10px;
+        border-radius: 7px;
+    }
+
+    .key.space {
+        width: 110px;
+        flex-basis: 110px;
+        height: 12px;
+    }
+
+    .monitor-neck {
+        width: 85px;
+        height: 14px;
+        margin-top: 10px;
+    }
+
+    .monitor-foot {
+        width: 210px;
+        height: 11px;
+    }
+
+}
+
+/* Fond général */
+body {
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(112, 72, 145, .28),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(151, 72, 116, .20),
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #17122e,
+            #100d22 65%,
+            #1c1230
+        ) !important;
+}
+
+/* Écran de l'ordinateur */
+.screen-center {
+    background:
+        radial-gradient(
+            ellipse at 80% 100%,
+            rgba(190, 105, 145, .32),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 10% 0%,
+            rgba(112, 83, 171, .30),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #252047,
+            #211a40 55%,
+            #392442
+        ) !important;
+}
+
+/* Contour de l'ordinateur */
+.monitor {
+    background: linear-gradient(
+        145deg,
+        #211a38,
+        #151027 65%,
+        #291a35
+    ) !important;
+
+    border-color: #67508e !important;
+}
+
+/* Texte */
+.screen-label,
+.session {
+    color: #f5c9dc !important;
+}
+
+.name {
+    color: #f5c9dc !important;
+}
+
+.subtitle {
+    color: #bda8e8 !important;
+}
+
+/* Clavier */
+.key {
+    background: linear-gradient(
+        145deg,
+        #332b52,
+        #29213f
+    ) !important;
+    border-color: #51416f !important;
+}
+
+.key.active {
+    background: linear-gradient(
+        145deg,
+        #f5c9dc,
+        #d58eaf
+    ) !important;
+    color: #38223c !important;
+}
+.hero-buttons .button {
+    padding: 17px 37px;
+    font-size: 16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     MENU
+========================= -->
+
+<header>
+
+    <div class="nav-container">
+
+        <a href="#accueil" class="logo">
+
+            <span class="logo-name">
+                Bellan Lana
+            </span>
+
+            <span class="logo-sub">
+                PORTFOLIO BTS SIO SISR
+            </span>
+
+        </a>
+
+        <nav>
+
+            <a href="#accueil">Accueil</a>
+
+            <a href="#cv">CV</a>
+
+            <a href="#realisations">Réalisations</a>
+
+            <a href="#certifications">Certifications</a>
+
+            <a href="#veille">Veille</a>
+
+            <a href="mailto:lana.bellan@icloud.com" class="nav-contact">
+                Me contacter
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     ACCUEIL
+========================= -->
+
+<section class="hero" id="accueil">
+
+    <div class="computer">
+
+        <div class="monitor">
+
+            <div class="screen">
+
+                <!-- TITRE EN HAUT -->
+
+                <div class="screen-header">
+
+                    <div class="screen-label">
+                        PORTFOLIO BTS SIO SISR
+                    </div>
+
+                    <div class="session">
+                        SESSION 2027
+                    </div>
+
+                </div>
+
+
+                <!-- ÉCRAN CENTRAL -->
+
+                <div class="screen-center">
+
+                    <h1 class="name" id="typedName"></h1>
+
+<p class="subtitle" id="typedSubtitle"></p>
+
+
+                    <!-- CLAVIER AZERTY -->
+
+                    <div class="keyboard" id="keyboard">
+
+                        <div class="key-row">
+
+                            <span class="key" data-key="A">A</span>
+                            <span class="key" data-key="Z">Z</span>
+                            <span class="key" data-key="E">E</span>
+                            <span class="key" data-key="R">R</span>
+                            <span class="key" data-key="T">T</span>
+                            <span class="key" data-key="Y">Y</span>
+                            <span class="key" data-key="U">U</span>
+                            <span class="key" data-key="I">I</span>
+                            <span class="key" data-key="O">O</span>
+                            <span class="key" data-key="P">P</span>
+
+                        </div>
+
+                        <div class="key-row">
+
+                            <span class="key" data-key="Q">Q</span>
+                            <span class="key" data-key="S">S</span>
+                            <span class="key" data-key="D">D</span>
+                            <span class="key" data-key="F">F</span>
+                            <span class="key" data-key="G">G</span>
+                            <span class="key" data-key="H">H</span>
+                            <span class="key" data-key="J">J</span>
+                            <span class="key" data-key="K">K</span>
+                            <span class="key" data-key="L">L</span>
+                            <span class="key" data-key="M">M</span>
+
+                        </div>
+
+                        <div class="key-row">
+
+                            <span class="key" data-key="W">W</span>
+                            <span class="key" data-key="X">X</span>
+                            <span class="key" data-key="C">C</span>
+                            <span class="key" data-key="V">V</span>
+                            <span class="key" data-key="B">B</span>
+                            <span class="key" data-key="N">N</span>
+
+                        </div>
+
+                        <div class="key-row">
+
+                            <span class="key space"></span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PIED DE L'ORDINATEUR -->
+
+            <div class="monitor-neck"></div>
+
+            <div class="monitor-foot"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOUTONS -->
+
+    <div class="hero-buttons">
+
+        <a href="#suite" class="button button-outline">
+            Explorer mon portfolio
+        </a>
+
+        <a href="mailto:lana.bellan@icloud.com" class="button button-purple">
+            Me contacter
+        </a>
+
+    </div>
+
+
+    <!-- FLÈCHE DESCENDRE -->
+
+    <a href="#suite" class="scroll-down">
+
+        <span>DESCENDRE</span>
+
+        <div class="scroll-circle">
+            ↓
+        </div>
+
+    </a>
+
+</section>
+
+
+<!-- =========================
+     SECTION SUIVANTE
+========================= -->
+
+<section id="suite">
+
+    <h2>
+        Bienvenue dans mon univers
+    </h2>
+
+    <p>
+        Découvre mon parcours, mes compétences et mes réalisations.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     ANIMATION DU CLAVIER
+========================= -->
+
+<script>
+const nameText = "BELLAN LANA";
+const subtitleText = "BIENVENUE SUR MON PORTFOLIO";
+
+const nameDisplay = document.getElementById("typedName");
+const subtitleDisplay = document.getElementById("typedSubtitle");
+
+const keys = document.querySelectorAll(".key");
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function pressKey(letter) {
+    const key = [...keys].find(
+        element => element.dataset.key === letter
+    );
+
+    if (key) {
+        key.classList.add("active");
+        await sleep(120);
+        key.classList.remove("active");
+    }
+
+    await sleep(65);
+}
+
+async function writeText(text, display) {
+    display.textContent = "";
+
+    for (const letter of text) {
+        display.textContent += letter;
+        await pressKey(letter);
+    }
+}
+
+async function eraseText(display) {
+    while (display.textContent.length > 0) {
+        display.textContent =
+            display.textContent.slice(0, -1);
+
+        await sleep(35);
+    }
+}
+
+async function animation() {
+    while (true) {
+        await writeText(nameText, nameDisplay);
+
+        await sleep(500);
+
+        await writeText(subtitleText, subtitleDisplay);
+
+        await sleep(3000);
+
+        await eraseText(subtitleDisplay);
+
+        await sleep(300);
+
+        await eraseText(nameDisplay);
+
+        await sleep(1000);
+    }
+}
+
+animation();
+</script>
+
+
+
+</body>
+</html>
